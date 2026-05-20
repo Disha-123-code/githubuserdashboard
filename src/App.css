@@ -1,0 +1,29 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial;
+  background-color: #f5f5f5;
+}
+
+.app-container {
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.status,
+.error {
+  text-align: center;
+  font-size: 18px;
+}
+
+.error {
+  color: red;
+}
