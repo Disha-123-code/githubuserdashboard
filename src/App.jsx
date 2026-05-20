@@ -1,4 +1,5 @@
 import {useState} from 'react'
+
 import SearchBar from './components/SearchBar'
 import UserCard from './components/UserCard'
 import RepoList from './components/RepoList'
@@ -13,7 +14,10 @@ const App = () => {
   const [error, setError] = useState('')
 
   const fetchGitHubData = async () => {
-    if (username === '') return
+    if (username.trim() === '') {
+      setError('Please enter a username')
+      return
+    }
 
     setLoading(true)
     setError('')
@@ -55,17 +59,36 @@ const App = () => {
 
   return (
     <div className="app-container">
-      <h1 className="heading">GitHub User Search Dashboard</h1>
 
-      <SearchBar
-        username={username}
-        setUsername={setUsername}
-        onSearch={fetchGitHubData}
-      />
+      <div className="top-section">
+        <h1 className="main-heading">
+          GitHub User Search Dashboard
+        </h1>
 
-      {loading && <p className="status">Loading...</p>}
+        <p className="sub-heading">
+          Search GitHub profiles and top repositories
+        </p>
+      </div>
 
-      {error && <p className="error">{error}</p>}
+      <div className="search-wrapper">
+        <SearchBar
+          username={username}
+          setUsername={setUsername}
+          onSearch={fetchGitHubData}
+        />
+      </div>
+
+      {loading && (
+        <p className="status">
+          Loading...
+        </p>
+      )}
+
+      {error && (
+        <p className="error">
+          {error}
+        </p>
+      )}
 
       {userData && (
         <>
@@ -73,6 +96,7 @@ const App = () => {
           <RepoList repos={repos} />
         </>
       )}
+
     </div>
   )
 }
